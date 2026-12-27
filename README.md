@@ -1,50 +1,30 @@
-| Build | Support Server |
-|-------|---------|
-| ![CI](https://github.com/jmir1/aniyomi-extensions/workflows/CI/badge.svg?event=push) | [![Discord](https://img.shields.io/discord/841701076242530374?label=discord&labelColor=7289da&color=2c2f33&style=flat)](https://discord.gg/F32UjdJZrR) |
+# EarScroll
 
-# ![app icon](./.github/readme-images/app-icon.png)Aniyomi Extensions
-Tachiyomi is a free, cool, awesome and open source manga reader for Android 6.0 and above.
+EarScroll is an Android app for hands-free vertical scrolling in manga/manhwa readers using Bluetooth earbud media buttons.
 
-This repository contains the available extension catalogues for the [Aniyomi](https://github.com/jmir1/aniyomi) fork.
+## Requirements
+- Android 8.0 (API 26) or newer.
+- Earbuds that expose media-button events to Android.
+- Enable **EarScroll swipe control** in Android Accessibility settings.
 
-# Usage
+## Controls
+- Next track: scroll down one swipe.
+- Previous track: scroll up one swipe.
+- Play/Pause: toggle repeated auto-scroll.
 
-Extension sources can be downloaded, installed, and uninstalled via the main Aniyomi app. They are installed and uninstalled like regular apps, in `.apk` format.
+Settings include swipe length (10–90%, default 60%), swipe duration (100–800 ms), auto-scroll interval (500–5000 ms), reverse direction, and vibration.
 
-## Downloads
+## Install/build without a computer (GitHub Actions)
+1. Create a GitHub repository from this project (upload the ZIP contents, not the ZIP itself).
+2. Open the repository's **Actions** tab and run **Build EarScroll APK** (or push to `main`).
+3. Open the completed workflow run, scroll to **Artifacts**, and download `EarScroll-debug-apk`.
+4. Extract the artifact ZIP on your phone and install `app-debug.apk`. Android may ask you to allow installs from your browser/file manager.
+5. Open EarScroll, enable **Swipe accessibility**, then tap **Start EarScroll**.
 
-If you prefer to directly download the APK files, they are available via https://aniyomi.jmir.xyz/extensions/ or directly in this GitHub repository in the [`repo` branch](https://github.com/jmir1/aniyomi-extensions/tree/repo/apk).
+This workflow builds a debug APK for personal testing. A release-signed APK requires a signing key.
 
-# Requests
-
-Source requests here are meant as up-for-grabs for any developer, thus it's impossible to provide a time estimation for any of them. Furthermore, some sites are impossible to do, usually because of various technical reasons.
-
-# Contributing
-
-Contributions are welcome!
-
-Check out the repo's [issue backlog](https://github.com/jmir1/aniyomi-extensions/issues) for source requests and bug reports.
-
-To get started with development, see [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-It might also be good to read our [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md).
-
-## License
-
-    Copyright 2015 Javier Tomás
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
-
-## Disclaimer
-
-The developer of this application does not have any affiliation with the content providers available.
+## Notes / limitations
+- EarScroll does not need to draw a floating overlay. Android's AccessibilityService dispatches swipe gestures over the currently open app.
+- Earbud gesture mapping varies by manufacturer. The app receives standard Android media keys; it cannot detect a physical tap if the earbuds do not send a media-button event.
+- Keep the EarScroll foreground notification active while reading. Battery optimization on some phone brands may stop background services.
+- The app uses no third-party runtime libraries.
